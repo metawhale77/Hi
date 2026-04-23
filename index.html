@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Meta Whale Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap');
+        
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #000;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* 1. Video Background (Fixed and covers screen) */
+        .video-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        .video-bg video {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Seamless background transitions */
+        }
+        .dark-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.5) 100%);
+            z-index: -1;
+        }
+
+        /* 2. Seamless Section Sliding (Like recording) */
+        .smooth-scroller {
+            height: 100vh;
+            transition: transform 1s cubic-bezier(0.65, 0.05, 0.36, 1);
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Fade-in for content when active */
+        .content-wrap {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+            pointer-events: none;
+        }
+        section.active .content-wrap {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* 3. Button and Glass Styles */
+        .glass-ui {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .get-started-btn {
+            background: #2563eb; /* Matches video solid blue */
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        /* 4. The Pulsing Whale Logo */
+        .logo-box {
+            width: 110px; height: 110px;
+            border-radius: 35px;
+            border: 2px solid rgba(0, 191, 255, 0.4);
+            box-shadow: 0 0 40px rgba(0, 191, 255, 0.3);
+            background: rgba(0, 191, 255, 0.05);
+            animation: logoPulse 4s infinite;
+        }
+        @keyframes logoPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 191, 255, 0.3); border-color: rgba(0, 191, 255, 0.3); }
+            50% { box-shadow: 0 0 60px rgba(0, 191, 255, 0.6); border-color: rgba(0, 191, 255, 0.8); }
+        }
+
+        /* Scroll hinted line */
+        .scroll-hint {
+            position: absolute; bottom: 40px;
+            display: flex; flex-direction: column; align-items: center; gap: 8px;
+            opacity: 0.5;
+        }
+        .hint-line {
+            width: 1.5px; height: 70px;
+            background: linear-gradient(to bottom, white, transparent);
+        }
+    </style>
+</head>
+<body data-state="0">
+
+    <div class="video-bg">
+        <video autoplay loop muted id="tail-vid">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-whale-surfaces-in-slow-motion-41808-large.mp4" type="video/mp4">
+        </video>
+        <div class="dark-overlay"></div>
+    </div>
+
+    <nav class="fixed top-0 w-full z-50 flex justify-end items-center p-6 gap-5">
+        <span class="text-xs font-semibold tracking-widest opacity-70">EN</span>
+        <button class="text-[11px] font-bold glass-ui px-5 py-2.5 rounded-full border border-white/10">Connect wallet</button>
+        <div class="w-11 h-11 glass-ui rounded-2xl flex items-center justify-center">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </div>
+    </nav>
+
+    <main id="scroller" class="smooth-scroller">
+        
+        <section class="active">
+            <div class="scroll-hint">
+                <span class="text-[10px] tracking-[0.5em] font-bold">SCROLL</span>
+                <div class="hint-line"></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="content-wrap text-center flex flex-col items-center">
+                <h1 class="text-5xl font-semibold mb-6 tracking-tight">Meta Whale</h1>
+                <div class="logo-box flex items-center justify-center mb-10">
+                    <i data-lucide="waves" class="w-14 h-14 text-sky-400"></i>
+                </div>
+                <p class="text-[13px] opacity-60 max-w-xs mb-10 leading-relaxed font-light">
+                    An ecosystem uniting games and virtual reality. Explore new formats of digital interaction.
+                </p>
+                <div class="flex flex-col gap-4 w-full max-w-[290px]">
+                    <button class="get-started-btn py-4 rounded-2xl font-bold flex items-center justify-center gap-2">
+                        Get started <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                    <button class="glass-ui py-4 rounded-2xl font-bold border border-white/5">Learn more</button>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="content-wrap w-full max-w-sm px-6 space-y-12">
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 glass-ui rounded-full flex items-center justify-center">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold">2 260 201</h2>
+                        <p class="text-[9px] tracking-widest opacity-40 font-bold uppercase">Participants</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 glass-ui rounded-full flex items-center justify-center">
+                        <i data-lucide="trending-up" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold">17 813+</h2>
+                        <p class="text-[9px] tracking-widest opacity-40 font-bold uppercase">New users per month</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 glass-ui rounded-full flex items-center justify-center">
+                        <i data-lucide="wallet" class="w-6 h-6 text-sky-400"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-[28px] font-bold text-sky-400">3 726 270 970 DAI</h2>
+                        <p class="text-[9px] tracking-widest opacity-40 font-bold uppercase">Turnover</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        let stateIndex = 0;
+        const sections = document.querySelectorAll('section');
+        const scroller = document.getElementById('scroller');
+        const whaleVid = document.getElementById('tail-vid');
+        let throttle = false;
+
+        // Handling seamless state changes on scroll/swipe
+        function moveToNext(direction) {
+            if (throttle) return;
+            
+            if (direction === 'down' && stateIndex < 2) stateIndex++;
+            else if (direction === 'up' && stateIndex > 0) stateIndex--;
+            else return;
+
+            throttle = true;
+            document.body.setAttribute('data-state', stateIndex);
+            scroller.style.transform = `translateY(-${stateIndex * 100}vh)`;
+            
+            // Sync active state for fade-in animations
+            sections.forEach((s, idx) => s.classList.toggle('active', idx === stateIndex));
+
+            // Move Background like video
+            if(stateIndex === 0) whaleVid.style.transform = "scale(1) translateY(0)";
+            if(stateIndex === 1) whaleVid.style.transform = "scale(1.1) translateY(-10%)";
+            if(stateIndex === 2) whaleVid.style.transform = "scale(1.2) translateY(-20%) blur(2px)";
+
+            setTimeout(() => throttle = false, 1200); // Throttling for smooth transitions
+        }
+
+        // Mousewheel
+        window.addEventListener('wheel', e => moveToNext(e.deltaY > 0 ? 'down' : 'up'));
+
+        // Swipe (Touch)
+        let yStart = 0;
+        window.addEventListener('touchstart', e => yStart = e.touches[0].clientY);
+        window.addEventListener('touchend', e => {
+            let yEnd = e.changedTouches[0].clientY;
+            let diff = yStart - yEnd;
+            if (Math.abs(diff) > 50) moveToNext(diff > 0 ? 'down' : 'up');
+        });
+    </script>
+</body>
+              </html>
+              
